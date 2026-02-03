@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WithEdu - Tadbirlar</title>
+    <link rel="icon" href="assets/withedu-Photoroom (1).png" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Arial", sans-serif;
+      }
+
+      body {
+        background-color: #fff;
+        color: #333;
+      }
+
+      /* Navigation */
+      .navbar {
+        background: #6a1b9a;
+        height: 80px;
+        padding: 10px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .navbar .logo img {
+        width: 40px;
+      }
+
+      .navbar .logo span {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #fff;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+      }
+
+      .nav-menu li a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-menu li a:hover {
+        color: #f4c430;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: #fff;
+        transition: all 0.3s ease;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+
+      /* Events Section */
+      .events {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #f4c430 0%, #fff 50%);
+        text-align: center;
+      }
+
+      .events h2 {
+        font-size: 2.8rem;
+        color: #6a1b9a;
+        margin-bottom: 20px;
+      }
+
+      /* Calendar */
+      .calendar-container {
+        max-width: 600px;
+        width: 100%;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        padding: 20px;
+        border: 2px solid #f4c430;
+      }
+
+      .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .calendar-header button {
+        background: #f4c430;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        color: #333;
+        transition: background 0.3s ease;
+      }
+
+      .calendar-header button:hover {
+        background: #e0b028;
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+        text-align: center;
+      }
+
+      .calendar-grid div {
+        padding: 10px;
+        font-size: 1rem;
+        color: #333;
+      }
+
+      .calendar-grid .day-header {
+        font-weight: bold;
+        color: #6a1b9a;
+      }
+
+      .calendar-grid .day {
+        border-radius: 5px;
+        transition: background 0.3s ease;
+      }
+
+      .calendar-grid .day:hover {
+        background: #f4c430;
+        color: #fff;
+      }
+
+      .calendar-grid .event-day {
+        background: #f4c430;
+        color: #333;
+        font-weight: bold;
+      }
+
+      /* Event List */
+      .event-list {
+        max-width: 600px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .event-item {
+        background: linear-gradient(135deg, #6a1b9a 0%, #f4c430 100%);
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        padding: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+      }
+
+      .event-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        z-index: 0;
+        border-radius: 13px;
+      }
+
+      .event-item:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .event-item .event-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 10px;
+      }
+
+      .event-item .event-header img {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+      }
+
+      .event-item h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #6a1b9a;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 1;
+      }
+
+      .event-item p {
+        font-size: 0.9rem;
+        color: #333;
+        margin-bottom: 8px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .event-item .category {
+        font-size: 0.9rem;
+        color: #f4c430;
+        text-align: right;
+        font-style: italic;
+        position: relative;
+        z-index: 1;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      .event-item .category:hover {
+        color: #e0b028;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background: #fff;
+        border-radius: 15px;
+        max-width: 500px;
+        width: 90%;
+        padding: 20px;
+        position: relative;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid #f4c430;
+      }
+
+      .modal-content h3 {
+        font-size: 1.5rem;
+        color: #6a1b9a;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .modal-content p {
+        font-size: 0.95rem;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .modal-content ul {
+        list-style-type: disc;
+        padding-left: 20px;
+        margin-bottom: 15px;
+      }
+
+      .modal-content ul li {
+        font-size: 0.95rem;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .modal-content a {
+        color: #f4c430;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .modal-content a:hover {
+        color: #e0b028;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.5rem;
+        color: #6a1b9a;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      .close-btn:hover {
+        color: #f4c430;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-menu {
+          display: none;
+          position: absolute;
+          top: 80px;
+          left: 0;
+          width: 100%;
+          background: #6a1b9a;
+          flex-direction: column;
+          padding: 20px;
+          gap: 10px;
+        }
+
+        .nav-menu.active {
+          display: flex;
+        }
+
+        .events h2 {
+          font-size: 2.2rem;
+        }
+
+        .calendar-container {
+          padding: 15px;
+        }
+
+        .calendar-grid div {
+          padding: 8px;
+          font-size: 0.9rem;
+        }
+
+        .event-item {
+          padding: 15px;
+        }
+
+        .event-item h3 {
+          font-size: 1.1rem;
+        }
+
+        .event-item p {
+          font-size: 0.85rem;
+        }
+
+        .event-item .event-header img {
+          width: 35px;
+          height: 35px;
+        }
+
+        .modal-content {
+          width: 95%;
+          padding: 15px;
+        }
+
+        .modal-content h3 {
+          font-size: 1.3rem;
+        }
+
+        .modal-content p,
+        .modal-content ul li {
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .navbar {
+          height: 60px;
+        }
+
+        .nav-menu {
+          top: 60px;
+        }
+
+        .navbar .logo span {
+          font-size: 1.2rem;
+        }
+
+        .events h2 {
+          font-size: 1.8rem;
+        }
+
+        .calendar-container {
+          padding: 10px;
+        }
+
+        .calendar-grid div {
+          padding: 6px;
+          font-size: 0.8rem;
+        }
+
+        .calendar-header {
+          font-size: 1.2rem;
+        }
+
+        .event-item {
+          padding: 12px;
+        }
+
+        .event-item h3 {
+          font-size: 1rem;
+        }
+
+        .event-item p {
+          font-size: 0.8rem;
+        }
+
+        .event-item .event-header img {
+          width: 30px;
+          height: 30px;
+        }
+
+        .modal-content h3 {
+          font-size: 1.2rem;
+        }
+
+        .modal-content p,
+        .modal-content ul li {
+          font-size: 0.85rem;
+        }
+      }
+      .but {
+        height: 30px;
+        width: 120px;
+        border: 1px solid #f4c430;
+        border-radius: 30px;
+        background: #6a1b9a;
+        color: #fff;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+      .but:hover {
+        color: #f4c430;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="logo">
+        <img src="assets/withedu-Photoroom (1).png" alt="WithEdu Logo" />
+        <span>WithEdu</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Asosiy</a></li>
+        <li><a href="mentorlik.html">Mentorlik</a></li>
+        <li><a href="nashr.html">Ilmiy Nashrlar</a></li>
+        <li><a href="#event">Tadbirlar</a></li>
+        <li><button class="but" id="goToContact">Bog‘lanish</button></li>
+      </ul>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+    <script>
+      document
+        .getElementById("goToContact")
+        .addEventListener("click", function () {
+          window.location.href = "index.html#contact";
+        });
+    </script>
+
+    <!-- Events Section -->
+    <section class="events" id="event">
+      <h2>Tadbirlar</h2>
+      <div class="calendar-container">
+        <div class="calendar-header">
+          <button onclick="prevMonth()">◄</button>
+          <span id="calendar-title">2025-yil May</span>
+          <button onclick="nextMonth()">►</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid">
+          <!-- Calendar will be generated by JavaScript -->
+        </div>
+      </div>
+
+      <div class="event-list" id="event-list">
+        <!-- Events will be updated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="event-modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">×</span>
+        <h3 id="modal-title"></h3>
+        <p><strong>Sana:</strong> <span id="modal-date"></span></p>
+        <p><strong>Joy:</strong> <span id="modal-location"></span></p>
+        <p><strong>Topshirish uchun hujjatlar:</strong></p>
+        <ul id="modal-documents"></ul>
+        <p><strong>Application Fee:</strong> <span id="modal-fee"></span></p>
+        <p>
+          <strong>Ro'yxatdan o'tish:</strong>
+          <a id="modal-link" href="#" target="_blank">Havola</a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // Hamburger menu functionality
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navMenu.classList.toggle("active");
+      });
+
+      document.querySelectorAll(".nav-menu li a").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("active");
+          navMenu.classList.remove("active");
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Calendar functionality
+      const months = [
+        "Yanvar",
+        "Fevral",
+        "Mart",
+        "Aprel",
+        "May",
+        "Iyun",
+        "Iyul",
+        "Avgust",
+        "Sentyabr",
+        "Oktyabr",
+        "Noyabr",
+        "Dekabr",
+      ];
+
+      const events = {
+        4: [
+          // May (0-based index: 4)
+          {
+            day: 1,
+            title: "Germaniyadagi Xalqaro Sammit 2025",
+            location: "Germaniya",
+            category: "Xalqaro sammit",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "Yo'q (Bepul ishtirok etish imkoniyati mavjud)",
+            registrationLink:
+              "https://www.oneyoungworld.com/form/z-zurich-foundation-",
+          },
+          {
+            day: 2,
+            title: "Kanadadagi Xalqaro Dastur 2025",
+            location: "Kanada",
+            category: "Xalqaro dastur",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink:
+              "https://opportunitiescorners.com/global-peace-forum-in-canada/",
+          },
+          {
+            day: 3,
+            title: "Saudiya Arabistonidagi Xalqaro Dastur 2025",
+            location: "Saudiya Arabistoni",
+            category: "Xalqaro dastur",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink:
+              "https://opportunitiescorners.com/kaust-student-research-internship/",
+          },
+          {
+            day: 5,
+            title: "TECH INNOVATION SUMMIT 2025",
+            location: "Toshkent, O‘zbekiston",
+            category: "Xalqaro summit",
+            documents: [
+              "Pasport nusxasi",
+              "Onlayn ariza shakli",
+              "IELTS sertifikati (kamida 5.5 ball) yoki ekvivalenti",
+              "Tavsiyanoma (agar mavjud bo'lsa)",
+            ],
+            fee: "150,000 so'm (Mahalliy ishtirokchilar uchun); 50 USD (Xalqaro ishtirokchilar uchun)",
+            registrationLink: "https://example.com/register/techsummit",
+          },
+          {
+            day: 6,
+            title: "Respublika Talabalar Ilmiy-Amaliy Konferensiyasi 2025",
+            location: "Toshkent, O‘zbekiston",
+            category: "Ilmiy konferensiya",
+            documents: [
+              "Tezis (3-6 bet, o‘zbek, rus yoki ingliz tillarida)",
+              "Ariza shakli",
+              "Bog‘lanish uchun: +998 93 941 00 96 (Farrukh Abdusamatov), Telegram: @fabdusamatov",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink: "#",
+          },
+          {
+            day: 10,
+            title: "EDUCATION FORUM 2025",
+            location: "London, Buyuk Britaniya",
+            category: "Xalqaro forum",
+            documents: [
+              "Pasport nusxasi va viza ma'lumotlari",
+              "Onlayn ro'yxatdan o'tish shakli",
+              "Ta'lim sohasida tajriba yoki loyiha haqida qisqacha ma'lumot",
+              "IELTS sertifikati (kamida 6.0 ball)",
+            ],
+            fee: "100 GBP (Barcha ishtirokchilar uchun)",
+            registrationLink: "https://example.com/register/educationforum",
+          },
+          {
+            day: 15,
+            title: "YOUTH LEADERSHIP CONFERENCE 2025",
+            location: "Dubay, BAA",
+            category: "Xalqaro konferensiya",
+            documents: [
+              "Pasport nusxasi va viza ma'lumotlari",
+              "Onlayn ariza shakli",
+              "18-30 yosh oralig'ida ekanligingizni tasdiqlovchi hujjat",
+              "Motivatsion xat (ingliz tilida)",
+            ],
+            fee: "Yo'q (Bepul ishtirok etish imkoniyati mavjud)",
+            registrationLink: "https://example.com/register/youthconference",
+          },
+          {
+            day: 17,
+            title: "Fransiyadagi Xalqaro Forum 2025",
+            location: "Strasburg, Fransiya",
+            category: "Xalqaro forum",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink: "https://www.coe.int/en/web/world-forum-democracy",
+          },
+          {
+            day: 20,
+            title: "SUSTAINABLE FUTURE SUMMIT 2025",
+            location: "Parij, Fransiya",
+            category: "Xalqaro summit",
+            documents: [
+              "Pasport nusxasi va Shengen vizasi",
+              "Onlayn ro'yxatdan o'tish shakli",
+              "Barqaror rivojlanish bo'yicha loyiha yoki taklif (agar mavjud bo'lsa)",
+              "IELTS sertifikati (kamida 5.5 ball) yoki fransuz tili sertifikati",
+            ],
+            fee: "50 EUR (Talabalar uchun); 120 EUR (Boshqa ishtirokchilar uchun)",
+            registrationLink: "https://example.com/register/sustainablesummit",
+          },
+          {
+            day: 25,
+            title: "Top 100 Uni Camp 2025",
+            location: "O‘zbekiston",
+            category: "Yozgi oromgoh",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "Bakalavriat yoki magistratura talabasi ekanligingizni tasdiqlovchi hujjat",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink: "https://topcoach.uz/events",
+          },
+          {
+            day: 25,
+            title:
+              "Yevropaning Top Universitetlarida To‘liq Grant Asosida O‘qish Imkoniyati 2025",
+            location: "Gollandiya",
+            category: "Ta'lim granti",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "Application fee yo‘q",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink:
+              "https://opportunitiescorners.com/university-of-twente-netherlands-scholarship/",
+          },
+          {
+            day: 28,
+            title:
+              "Namangan Davlat Pedagogika Instituti Respublika Ilmiy-Amaliy Konferensiyasi 2025",
+            location: "Namangan, O‘zbekiston",
+            category: "Ilmiy konferensiya",
+            documents: [
+              "Maqola yoki tezis (o‘zbek, ingliz yoki rus tillarida)",
+              "Ariza shakli",
+              "Telegram manzili orqali yuborish: @namspi_conference",
+              "Maqolalar Google Scholar bazalarida indekslanadi va DOI raqami beriladi",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink: "https://t.me/+P8pb6-P8uNlkYjli",
+          },
+        ],
+        5: [
+          // June
+          {
+            day: 3,
+            title: "GLOBAL SCIENCE CONFERENCE 2025",
+            location: "Singapur",
+            category: "Xalqaro konferensiya",
+            documents: [
+              "Pasport nusxasi",
+              "Onlayn ariza shakli",
+              "Ilmiy maqola yoki tezis (ingliz tilida)",
+              "IELTS sertifikati (kamida 6.0 ball)",
+            ],
+            fee: "80 USD (Barcha ishtirokchilar uchun)",
+            registrationLink: "https://example.com/register/scienceconference",
+          },
+          {
+            day: 15,
+            title: "AQSHda Xalqaro pul to’lanadigan amaliyot dasturi",
+            location: "Washington, USA",
+            category: "Amaliyot",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink:
+              "https://opportunitiescorners.com/undp-washington-internship/",
+          },
+          {
+            day: 18,
+            title: "INNOVATION EXPO 2025",
+            location: "Seul, Janubiy Koreya",
+            category: "Xalqaro ko‘rgazma",
+            documents: [
+              "Pasport nusxasi",
+              "Onlayn ro'yxatdan o'tish shakli",
+              "Innovatsion loyiha yoki mahsulot ta'rifi",
+              "IELTS sertifikati (kamida 5.5 ball)",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink: "https://example.com/register/innovationexpo",
+          },
+          {
+            day: 20,
+            title: "BMTdagi Xalqaro Yoshlar Forumi 2025",
+            location: "Shveytsariya",
+            category: "Xalqaro forum",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink: "https://thecgdl.org/yef2025/ref/3/",
+          },
+          {
+            day: 30,
+            title: "Ispaniyada Xalqaro Amaliyot Dasturi 2025",
+            location: "Madrid, Ispaniya",
+            category: "Xalqaro dastur",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink: "https://www.cvc.uab.es/internship/",
+          },
+          {
+            day: 30,
+            title: "International Summer School 2025",
+            location: "Xitoy",
+            category: "Yozgi maktab",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "Yo'q (Tashkilotchilar tomonidan qoplanadi)",
+            registrationLink:
+              "https://opportunitiescorners.com/ucas-international-summer-school/",
+          },
+        ],
+        6: [
+          // July
+          {
+            day: 31,
+            title: "The Humboldt Research Fellowship 2025",
+            location: "Germaniya",
+            category: "Tadqiqot dasturi",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "Fan doktori/doktorant ekanligini tasdiqlovchi hujjat",
+              "So'nggi 18 oy ichida Germaniyada 6 oydan ortiq yashamaganlikni tasdiqlovchi ma'lumot",
+            ],
+            fee: "Yo'q (Tajribali tadqiqotchilar uchun €3,200, fan doktori/doktorantlar uchun €2,700 oylik stipendiya)",
+            registrationLink: "https://grantgo.uz/go/04101",
+          },
+        ],
+        7: [
+          // August
+          {
+            day: 14,
+            title: "International Volunteer Forum 2025 in Turkey | HISA IVF 3.0",
+            location: "Istanbul, Turkiya",
+            category: "Xalqaro forum",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "To'liq moliyalashtirilgan, qisman moliyalashtirilgan, forumga kirish passlari, o'z-o'zini moliyalashtirish",
+            registrationLink: "https://scholarshipscorner.website/international-volunteer-forum-turkey/",
+          },
+        ],
+        8: [
+          // September
+          {
+            day: 10,
+            title: "Schwarzman Scholarship Programme 2026-27",
+            location: "Tsinghua University, Xitoy",
+            category: "Ta'lim granti",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "IELTS sertifikati (kamida 7.0 ball) yoki ekvivalenti",
+              "Tavsiyanoma xatlari",
+              "Motivatsion xat",
+            ],
+            fee: "Yo'q (To'liq moliyalashtirilgan: o'qish to'lovi, turarjoy, transport, o'quv materiallari, noutbuk, sug'urta, shaxsiy stipendiya)",
+            registrationLink: "https://scholarshipscorner.website/schwarzman-scholars-programme/",
+          },
+        ],
+        11: [
+          // December
+          {
+            day: 7,
+            title: "FULLY FUNDED Leadership Program and Conference 2025",
+            location: "Rabat, Marokash",
+            category: "Xalqaro konferensiya",
+            documents: [
+              "Ariza shakli",
+              "Pasport nusxasi",
+              "Motivatsion xat",
+              "IELTS talab etilmaydi",
+            ],
+            fee: "Yo'q (To'liq moliyalashtirilgan: aviachipta, turarjoy, transport, ovqatlanish)",
+            registrationLink: "https://scholarshipscorner.website/atlantic-dialogues-emerging-leaders-program/",
+          },
+        ],
+      };
+
+      let currentMonth = 4; // Start with May (0-based index)
+      const year = 2025;
+
+      function daysInMonth(month, year) {
+        return new Date(year, month + 1, 0).getDate();
+      }
+
+      function getFirstDayOfMonth(month, year) {
+        return new Date(year, month, 1).getDay();
+      }
+
+      function renderCalendar() {
+        const calendarGrid = document.getElementById("calendar-grid");
+        const calendarTitle = document.getElementById("calendar-title");
+        calendarGrid.innerHTML = "";
+
+        // Update calendar title
+        calendarTitle.textContent = `${year}-yil ${months[currentMonth]}`;
+
+        // Add day headers
+        const dayHeaders = ["S", "M", "T", "W", "T", "F", "A"];
+        dayHeaders.forEach((day) => {
+          const div = document.createElement("div");
+          div.className = "day-header";
+          div.textContent = day;
+          calendarGrid.appendChild(div);
+        });
+
+        // Calculate days and first day
+        const totalDays = daysInMonth(currentMonth, year);
+        const firstDay = getFirstDayOfMonth(currentMonth, year);
+
+        // Add empty days before the first day
+        for (let i = 0; i < firstDay; i++) {
+          const div = document.createElement("div");
+          div.className = "day";
+          calendarGrid.appendChild(div);
+        }
+
+        // Add days of the month
+        const eventDays = events[currentMonth]
+          ? events[currentMonth].map((e) => e.day)
+          : [];
+        for (let day = 1; day <= totalDays; day++) {
+          const div = document.createElement("div");
+          div.className = "day";
+          if (eventDays.includes(day)) {
+            div.className += " event-day";
+          }
+          div.textContent = day;
+          calendarGrid.appendChild(div);
+        }
+
+        // Render events
+        renderEvents();
+      }
+
+      function renderEvents() {
+        const eventList = document.getElementById("event-list");
+        eventList.innerHTML = "";
+
+        const monthEvents = events[currentMonth] || [];
+        if (monthEvents.length === 0) {
+          const div = document.createElement("div");
+          div.className = "event-item";
+          div.innerHTML = `
+                    <div class="event-header">
+                        <img src="https://img.icons8.com/ios-filled/50/6a1b9a/calendar.png" alt="Event Icon">
+                        <h3>Hech qanday tadbir topilmadi</h3>
+                    </div>
+                    <p>Sana: -</p>
+                    <p>Joy: -</p>
+                    <p class="category">-</p>
+                `;
+          eventList.appendChild(div);
+          return;
+        }
+
+        monthEvents.forEach((event, index) => {
+          const div = document.createElement("div");
+          div.className = "event-item";
+          div.innerHTML = `
+                    <div class="event-header">
+                        <img src="https://img.icons8.com/ios-filled/50/6a1b9a/calendar.png" alt="Event Icon">
+                        <h3>${event.title}</h3>
+                    </div>
+                    <p>Sana: ${event.day} ${months[currentMonth]}, ${year}</p>
+                    <p>Joy: ${event.location}</p>
+                    <p class="category" onclick="openModal(${currentMonth}, ${index})">${event.category}</p>
+                `;
+          eventList.appendChild(div);
+        });
+      }
+
+      function prevMonth() {
+        currentMonth = (currentMonth - 1 + 12) % 12;
+        renderCalendar();
+      }
+
+      function nextMonth() {
+        currentMonth = (currentMonth + 1) % 12;
+        renderCalendar();
+      }
+
+      // Modal functionality
+      function openModal(month, eventIndex) {
+        const modal = document.getElementById("event-modal");
+        const event = events[month][eventIndex];
+
+        document.getElementById("modal-title").textContent = event.title;
+        document.getElementById(
+          "modal-date"
+        ).textContent = `${event.day} ${months[month]}, ${year}`;
+        document.getElementById("modal-location").textContent = event.location;
+
+        const docsList = document.getElementById("modal-documents");
+        docsList.innerHTML = "";
+        event.documents.forEach((doc) => {
+          const li = document.createElement("li");
+          li.textContent = doc;
+          docsList.appendChild(li);
+        });
+
+        document.getElementById("modal-fee").textContent = event.fee;
+        const regLink = document.getElementById("modal-link");
+        regLink.href = event.registrationLink;
+        regLink.textContent = "Ro'yxatdan o'tish uchun bu yerni bosing";
+
+        modal.style.display = "flex";
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("event-modal");
+        modal.style.display = "none";
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const modal = document.getElementById("event-modal");
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      // Initial render
+      renderCalendar();
+    </script>
+  </body>
+</html>

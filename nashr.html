@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WithEdu - Nashriyotlar</title>
+    <link rel="icon" href="assets/withedu-Photoroom (1).png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: #6a1b9a;
+            height: 80px;
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo img {
+            width: 40px;
+        }
+
+        .navbar .logo span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: #f4c430;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Publications Section */
+        .publications {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f4c430 0%, #fff 70%, #6a1b9a 100%);
+            text-align: center;
+        }
+
+        .publications h2 {
+            font-size: 2.8rem;
+            color: #6a1b9a;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .publications h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #6a1b9a, #f4c430);
+            border-radius: 2px;
+        }
+
+        .section {
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section h3 {
+            font-size: 1.8rem;
+            color: #6a1b9a;
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #6a1b9a, #f4c430);
+            border-radius: 1px;
+        }
+
+        .section::after {
+            content: '';
+            display: block;
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #f4c430, transparent);
+            margin: 20px auto;
+        }
+
+        .section:last-child::after {
+            display: none;
+        }
+
+        .publication-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .publication-item {
+            background: linear-gradient(135deg, #6a1b9a 0%, #f4c430 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .publication-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 0;
+            border-radius: 10px;
+        }
+
+        .publication-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .publication-item img {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .publication-item:hover img {
+            transform: rotate(10deg);
+        }
+
+        .publication-item .content {
+            flex: 1;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+
+        .publication-item h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #6a1b9a;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .publication-item p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .publication-item a {
+            color: #f4c430;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .publication-item a:hover {
+            color: #e0b028;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: #6a1b9a;
+                flex-direction: column;
+                padding: 20px;
+                gap: 10px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .publications h2 {
+                font-size: 2.2rem;
+            }
+
+            .section h3 {
+                font-size: 1.5rem;
+            }
+
+            .publication-item h4 {
+                font-size: 1.1rem;
+            }
+
+            .publication-item p {
+                font-size: 0.85rem;
+            }
+
+            .publication-item img {
+                width: 25px;
+                height: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                height: 60px;
+            }
+
+            .nav-menu {
+                top: 60px;
+            }
+
+            .navbar .logo span {
+                font-size: 1.2rem;
+            }
+
+            .publications h2 {
+                font-size: 1.8rem;
+            }
+
+            .section h3 {
+                font-size: 1.3rem;
+            }
+
+            .publication-item {
+                padding: 10px;
+            }
+
+            .publication-item h4 {
+                font-size: 1rem;
+            }
+
+            .publication-item p {
+                font-size: 0.8rem;
+            }
+
+            .publication-item img {
+                width: 20px;
+                height: 20px;
+            }
+        }
+        .but{
+            height: 30px;
+            width: 120px;
+            border: 1px solid #f4c430;
+            border-radius: 30px;
+            background:#6a1b9a;
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .but:hover{
+            color: #f4c430;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/withedu-Photoroom (1).png" alt="WithEdu Logo">
+            <span>WithEdu</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Asosiy</a></li>
+            <li><a href="mentorlik.html">Mentorlik</a></li>
+            <li><a href="#pub">Ilmiy Nashrlar</a></li>
+            <li><a href="tadbir.html">Tadbirlar</a></li>
+            <li><button class="but" id="goToContact">Bog‘lanish</button></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <script>
+        document.getElementById("goToContact").addEventListener("click", function () {
+            window.location.href = "index.html#contact";
+        });
+    </script>
+
+    <!-- Publications Section -->
+    <section class="publications" id="pub">
+        <h2>Nashriyotlar</h2>
+     <!-- Databases Section -->
+     <div class="section">
+        <h3>Ma'lumotlar Bazasi</h3>
+        <div class="publication-list">
+            <div class="publication-item">
+                <img src="https://img.icons8.com/ios-filled/50/6a1b9a/database.png" alt="Database Icon">
+                <div class="content">
+                    <h4>Scopus ma’lumotlar bazasi</h4>
+                    <p>Kontakt: <a href="https://www.scopus.com" target="_blank">https://www.scopus.com</a></p>
+                </div>
+            </div>
+            <div class="publication-item">
+                <img src="https://img.icons8.com/ios-filled/50/6a1b9a/database.png" alt="Database Icon">
+                <div class="content">
+                    <h4>Web of Science ma’lumotlar bazasi</h4>
+                    <p>Kontakt: <a href="https://mjl.clarivate.com" target="_blank">https://mjl.clarivate.com</a></p>
+                </div>
+            </div>
+            <div class="publication-item">
+                <img src="https://img.icons8.com/ios-filled/50/6a1b9a/database.png" alt="Database Icon">
+                <div class="content">
+                    <h4>ScienceDirect ma’lumotlar bazasi</h4>
+                    <p>Kontakt: <a href="https://www.sciencedirect.com" target="_blank">https://www.sciencedirect.com</a></p>
+                </div>
+            </div>
+            <div class="publication-item">
+                <img src="https://img.icons8.com/ios-filled/50/6a1b9a/database.png" alt="Database Icon">
+                <div class="content">
+                    <h4>ORCID ma’lumotlar bazasi</h4>
+                    <p>Kontakt: <a href="https://orcid.org" target="_blank">https://orcid.org</a></p>
+                </div>
+            </div>
+            <div class="publication-item">
+                <img src="https://img.icons8.com/ios-filled/50/6a1b9a/database.png" alt="Database Icon">
+                <div class="content">
+                    <h4>Sci-Hub ma’lumotlar bazasi</h4>
+                    <p>Kontakt: <a href="https://www.sci-hub.se" target="_blank">https://www.sci-hub.se</a></p>
+                </div>
+            </div>
+            <div class="publication-item">
+                <img src="https://img.icons8.com/ios-filled/50/6a1b9a/database.png" alt="Database Icon">
+                <div class="content">
+                    <h4>Scimago Journal & Country Rank ma’lumotlar bazasi</h4>
+                    <p>Kontakt: <a href="https://www.scimagojr.com" target="_blank">https://www.scimagojr.com</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Local Publications -->
+        <div class="section">
+            <h3>Mahalliy Nashriyotlar</h3>
+            <div class="publication-list">
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>"Sharq yulduzi" jurnali</h4>
+                        <p>Kontakt: <a href="https://t.me/MuhammadSodiq1402" target="_blank">@MuhammadSodiq1402</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>"Yoshlik" jurnali</h4>
+                        <p>Kontakt: <a href="tel:+998946020563">946020563</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>"Smile" jurnali tahririyati</h4>
+                        <p>Kontakt: <a href="tel:+998919990899">919990899</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>"Bilimdon" jurnali tahririyati</h4>
+                        <p>Kontakt: <a href="https://t.me/Bilimdon_jur" target="_blank">@Bilimdon_jur</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>"Mushtum" hajviy jurnali</h4>
+                        <p>Kontakt: <a href="tel:+998998731313">998731313</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/news.png" alt="Newspaper Icon">
+                    <div class="content">
+                        <h4>"Tong yulduzi" gazetasi tahririyati</h4>
+                        <p>Kontakt: <a href="https://t.me/TongYulduzi_admin" target="_blank">@TongYulduzi_admin</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>"Gulxan" jurnali tahririyati</h4>
+                        <p>Kontakt: <a href="https://t.me/Dilnavoz_Najimova" target="_blank">@Dilnavoz_Najimova</a>, <a href="https://t.me/GulxanBolajon" target="_blank">@GulxanBolajon</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>"O'zbekistonda ta'lim" jurnali tahririyati</h4>
+                        <p>Kontakt: <a href="https://t.me/AktamJurayev" target="_blank">@AktamJurayev</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/news.png" alt="Newspaper Icon">
+                    <div class="content">
+                        <h4>"Bekajon plus" gazetasi</h4>
+                        <p>Kontakt: <a href="https://t.me/SardorTemirxon1" target="_blank">@SardorTemirxon1</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/news.png" alt="Newspaper Icon">
+                    <div class="content">
+                        <h4>"Ezgulik" gazetasi</h4>
+                        <p>Kontakt: <a href="https://t.me/obid_85" target="_blank">@obid_85</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/news.png" alt="Newspaper Icon">
+                    <div class="content">
+                        <h4>"Gallaorol ovozi" gazetasi tahririyati</h4>
+                        <p>Kontakt: <a href="https://t.me/otabekatamuratov" target="_blank">@otabekatamuratov</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- International Publications -->
+        <div class="section">
+            <h3>Xalqaro Nashriyotlar</h3>
+            <div class="publication-list">
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇮🇳 "Namaste India" xalqaro jurnali</h4>
+                        <p>Kontakt: <a href="mailto:Namasteindiaem@gmail.com">Namasteindiaem@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇰🇪 "Kenya Times" xalqaro jurnali</h4>
+                        <p>Kontakt: <a href="mailto:news@mountkenyatimes.com">news@mountkenyatimes.com</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇩🇪 "Raven Cage" jurnali</h4>
+                        <p>Kontakt: <a href="mailto:ravencagezine@gmail.com">ravencagezine@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇺🇸 🇹🇭 "Page 3 News" xalqaro jurnali</h4>
+                        <p>Kontakt: <a href="mailto:Ranjeet.Page3news@gmail.com">Ranjeet.Page3news@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/globe.png" alt="Website Icon">
+                    <div class="content">
+                        <h4>"Kavya Kishor" xalqaro sayti</h4>
+                        <p>Kontakt: <a href="mailto:kavyakishor@gmail.com">kavyakishor@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/globe.png" alt="Website Icon">
+                    <div class="content">
+                        <h4>"Synchchaos.com" xalqaro sayti</h4>
+                        <p>Kontakt: <a href="mailto:synchchaos@gmail.com">synchchaos@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇰🇪 "The Diaspora Times Global" jurnali</h4>
+                        <p>Kontakt: <a href="mailto:diasporaglobalnews@gmail.com">diasporaglobalnews@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Free Book Publishers -->
+        <div class="section">
+            <h3>Bepul Kitob Nashriyotlari</h3>
+            <div class="publication-list">
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇩🇪 Lambert Academic Publishing</h4>
+                        <p>Kontakt: <a href="https://www.lap-publishing.com/" target="_blank">https://www.lap-publishing.com/</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇩🇪 Scholars’ Press</h4>
+                        <p>Kontakt: <a href="https://www.scholars-press.com/" target="_blank">https://www.scholars-press.com/</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇩🇪 Globe Edit</h4>
+                        <p>Kontakt: <a href="https://www.globeedit.com/" target="_blank">https://www.globeedit.com/</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇫🇷 Presses Académiques Francophones</h4>
+                        <p>Kontakt: <a href="https://www.presses-academiques-francophones.com/" target="_blank">https://www.presses-academiques-francophones.com/</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇩🇪 Palmarium Academic Publishing</h4>
+                        <p>Kontakt: <a href="https://www.palmarium-publishing.com/" target="_blank">https://www.palmarium-publishing.com/</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇩🇪 PUBLICIA</h4>
+                        <p>Kontakt: <a href="https://www.publicia-publishing.com/" target="_blank">https://www.publicia-publishing.com/</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇩🇪 Lehrbuchverlag</h4>
+                        <p>Kontakt: <a href="https://www.lehrbuchverlag.com/" target="_blank">https://www.lehrbuchverlag.com/</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇮🇹 Edizioni Accademiche Italiane</h4>
+                        <p>Kontakt: <a href="https://www.edizioni-accademiche-italiane.com/" target="_blank">https://www.edizioni-accademiche-italiane.com/</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>🇩🇪 Akademikerverlag</h4>
+                        <p>Kontakt: <a href="https://www.akademikerverlag.com/" target="_blank">https://www.akademikerverlag.com/</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/info.png" alt="Info Icon">
+                    <div class="content">
+                        <h4>Eslatma: Bepul Nashr Imkoniyatlari</h4>
+                        <p>Dastlabki 10 ta ichki chop etilgan materiallar va 30 ta elektron fayllar bepul chop etiladi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scientific Sources (International) -->
+        <div class="section">
+            <h3>Ilmiy Maqolalar uchun Manbalar (Xorij)</h3>
+            <div class="publication-list">
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>European Journal of Mathematics and Science Education</h4>
+                        <p>Kontakt: <a href="https://www.ejmse.com/submission" target="_blank">https://www.ejmse.com/submission</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>European Journal of English Language Studies</h4>
+                        <p>Kontakt: <a href="https://www.ejels.com/submission" target="_blank">https://www.ejels.com/submission</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>European Journal of Educational Management</h4>
+                        <p>Kontakt: <a href="https://www.eujem.com/submission" target="_blank">https://www.eujem.com/submission</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>European Journal of Psychology and Educational Research</h4>
+                        <p>Kontakt: <a href="https://www.ejper.com/submission" target="_blank">https://www.ejper.com/submission</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>European Journal of Mathematics and Science Education (Repeated)</h4>
+                        <p>Kontakt: <a href="https://www.ejmse.com/submission" target="_blank">https://www.ejmse.com/submission</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Kimyo fanlari</h4>
+                        <p>Kontakt: <a href="http://www.sapub.org/Journal/articles.aspx?journalid=1099" target="_blank">http://www.sapub.org/Journal/articles.aspx?journalid=1099</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Kimyo fanlari</h4>
+                        <p>Kontakt: <a href="http://www.sapub.org/Journal/articles.aspx?journalid=1019" target="_blank">http://www.sapub.org/Journal/articles.aspx?journalid=1019</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Biologiya fanlari</h4>
+                        <p>Kontakt: <a href="http://www.sapub.org/Journal/articles.aspx?journalid=1036" target="_blank">http://www.sapub.org/Journal/articles.aspx?journalid=1036</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Biologiya fanlari</h4>
+                        <p>Kontakt: <a href="http://www.sapub.org/Journal/articles.aspx?journalid=1061" target="_blank">http://www.sapub.org/Journal/articles.aspx?journalid=1061</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Geologiya-mineralogiya fanlari</h4>
+                        <p>Kontakt: <a href="https://www.sciencepublishinggroup.com/journal/index?journalid=268" target="_blank">https://www.sciencepublishinggroup.com/journal/index?journalid=268</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Iqtisodiyot fanlari</h4>
+                        <p>Kontakt: <a href="http://www.jmveindia.com" target="_blank">http://www.jmveindia.com</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Filologiya fanlari</h4>
+                        <p>Kontakt: <a href="http://bahripublications.co.in/index.php/journal-of-advanced-linguistic-studies" target="_blank">http://bahripublications.co.in/index.php/journal-of-advanced-linguistic-studies</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Pedagogika fanlari</h4>
+                        <p>Kontakt: <a href="http://www.portalspo.ru/journal/index.php" target="_blank">http://www.portalspo.ru/journal/index.php</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Tibbiyot fanlari</h4>
+                        <p>Kontakt: <a href="http://www.sapub.org/Journal/articles.aspx?journalid=1079" target="_blank">http://www.sapub.org/Journal/articles.aspx?journalid=1079</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Sanʼatshunoslik fanlari</h4>
+                        <p>Kontakt: <a href="https://ppublishing.org/edition/the-european-journal-of-arts" target="_blank">https://ppublishing.org/edition/the-european-journal-of-arts</a></p>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <img src="https://img.icons8.com/ios-filled/50/6a1b9a/book.png" alt="Journal Icon">
+                    <div class="content">
+                        <h4>Psixologiya fanlari</h4>
+                        <p>Kontakt: <a href="http://www.portalspo.ru/journal/index.php" target="_blank">http://www.portalspo.ru/journal/index.php</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Hamburger menu functionality
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu li a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

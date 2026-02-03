@@ -1,0 +1,1533 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arial", sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #333;
+}
+
+/* Navigation */
+.navbar {
+  background: #6a1b9a;
+  height: 80px;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .logo img {
+  width: 40px;
+}
+
+.navbar .logo span {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-menu li a:hover {
+  color: #f4c430;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+
+/* Header Section */
+.header {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 30px 40px;
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(
+      135deg,
+      rgba(106, 27, 154, 0.7) 50%,
+      rgba(255, 255, 255, 0.7) 50%
+    ),
+    url("https://cssanimation.io/wp-content/uploads/2024/02/Teamwork-and-Collaboration-How-to-Improve-Both-at-Work-1200x675.jpg" );
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.header-content {
+  max-width: 600px;
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 {
+  font-size: 3.5rem;
+  color: #fff;
+  margin-bottom: 10px;
+  animation: fadeIn 1s ease-in-out;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: #f4c430;
+  animation: fadeIn 1.5s ease-in-out;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Purpose Section */
+.purpose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  background-color: #f7e6b2;
+  padding: 40px 20px;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.purpose h2 {
+  font-size: 2.8rem;
+  color: #6a1b9a;
+  margin-bottom: 15px;
+}
+
+.purpose p {
+  font-size: 1.8rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 20px;
+}
+
+.purpose .btn {
+  background: #f4c430;
+  color: #333;
+  padding: 10px 30px;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.purpose .btn:hover {
+  transform: scale(1.1);
+  background: #e0b028;
+}
+
+/* Services Section */
+.services {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  background: #6a1b9a;
+  min-height: 100vh;
+  color: #fff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+.service-items {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.service-item {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 10px;
+  height: 200px;
+  width: 300px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.service-item:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.service-item img {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+.service-item p {
+  font-size: 1.2rem;
+}
+
+/* Why WithEdu Section */
+.features {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: #fff;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 2.8rem;
+  color: #6a1b9a;
+  margin-bottom: 20px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: #f4c430;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #6a1b9a 0%, transparent 50%);
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card h3 {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* Plans Section */
+.plans {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: #f4c430;
+  text-align: center;
+}
+
+.plans h2 {
+  font-size: 2.8rem;
+  color: #6a1b9a;
+  margin-bottom: 20px;
+}
+
+.plan-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  height: 300px;
+  width: 320px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.plan-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.plan-card h3 {
+  color: #6a1b9a;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.plan-card p {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.plan-card .btn {
+  background: #6a1b9a;
+  color: #fff;
+  padding: 8px 15px;
+  text-decoration: none;
+  border-radius: 25px;
+  margin-top: 10px;
+  display: inline-block;
+  transition: background 0.3s ease;
+}
+
+.plan-card .btn:hover {
+  background: #5a1685;
+}
+
+/* Plan Details Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 800px;
+  width: 90%;
+  position: relative;
+  animation: slideInModal 0.5s ease-in-out;
+}
+
+@keyframes slideInModal {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-content h3 {
+  font-size: 1.8rem;
+  color: #6a1b9a;
+  margin-bottom: 15px;
+}
+
+.modal-content .plan-details {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.modal-content .plan-details div {
+  flex: 1;
+  min-width: 250px;
+}
+
+.modal-content .plan-details h4 {
+  color: #6a1b9a;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.modal-content .plan-details ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.modal-content .plan-details ul li {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.modal-content .plan-details ul li::before {
+  content: "✔";
+  color: #f4c430;
+  position: absolute;
+  left: 0;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.3rem;
+  color: #6a1b9a;
+  cursor: pointer;
+}
+
+/* Newsletter Section */
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  min-height: 100vh;
+  background: #6a1b9a;
+  color: #fff;
+  padding: 40px 20px;
+  text-align: left;
+}
+
+.newsletter h2 {
+  font-size: 2.8rem;
+  color: #f4c430;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.newsletter .contact-container {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.newsletter .contact-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.newsletter .contact-info p {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.newsletter form {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.newsletter .form-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.newsletter .form-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.newsletter form input,
+.newsletter form textarea {
+  padding: 10px;
+  border: 2px solid #f4c430;
+  border-radius: 5px;
+  width: 100%;
+  font-size: 0.9rem;
+  background: #6a1b9a;
+  color: #fff;
+}
+
+.newsletter form input::placeholder,
+.newsletter form textarea::placeholder {
+  color: #ccc;
+}
+
+.newsletter form textarea {
+  height: 80px;
+  resize: none;
+}
+
+.newsletter form button {
+  background: #f4c430;
+  color: #333;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.3s ease;
+  align-self: flex-end;
+}
+
+.newsletter form button:hover {
+  background: #e0b028;
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .header h1 {
+    font-size: 2.5rem;
+  }
+
+  .header p {
+    font-size: 1rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .plan-card {
+    width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #6a1b9a;
+    flex-direction: column;
+    padding: 20px;
+    gap: 10px;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .header {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .header p {
+    font-size: 0.9rem;
+  }
+
+  .purpose h2 {
+    font-size: 2.2rem;
+  }
+
+  .purpose p {
+    font-size: 1.4rem;
+  }
+
+  .services h2 {
+    font-size: 2.5rem;
+  }
+
+  .service-item {
+    width: 250px;
+  }
+
+  .features h2 {
+    font-size: 2.2rem;
+  }
+
+  .plans h2 {
+    font-size: 2.2rem;
+  }
+
+  .newsletter .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .newsletter .contact-info {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    height: 60px;
+  }
+
+  .nav-menu {
+    top: 60px;
+  }
+
+  .navbar .logo span {
+    font-size: 1.2rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header p {
+    font-size: 0.8rem;
+  }
+
+  .purpose h2 {
+    font-size: 1.8rem;
+  }
+
+  .purpose p {
+    font-size: 1.2rem;
+  }
+
+  .services h2 {
+    font-size: 2rem;
+  }
+
+  .service-item {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .features h2 {
+    font-size: 1.8rem;
+  }
+
+  .plans h2 {
+    font-size: 1.8rem;
+  }
+
+  .plan-card {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .newsletter h2 {
+    font-size: 1.8rem;
+  }
+
+  .newsletter .form-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .newsletter .contact-info p {
+    font-size: 1.4rem;
+  }
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arial", sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #333;
+}
+
+/* Navigation */
+.navbar {
+  background: #6a1b9a;
+  height: 80px;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .logo img {
+  width: 40px;
+}
+
+.navbar .logo span {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-menu li a:hover {
+  color: #f4c430;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Header Section */
+.header {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 30px 40px;
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(
+      135deg,
+      rgba(106, 27, 154, 0.7) 50%,
+      rgba(255, 255, 255, 0.7) 50%
+    ),
+    url("https://www.clevertouch.com/files/library/images/Collaboration/.picture_helper/collab_tech_c_x2_main_xl_col12_hpad0_x2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.header-content {
+  max-width: 600px;
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 {
+  font-size: 3.5rem;
+  color: #fff;
+  margin-bottom: 10px;
+  animation: fadeIn 1s ease-in-out;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: #f4c430;
+  animation: fadeIn 1.5s ease-in-out;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Purpose Section */
+.purpose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  background-color: #f7e6b2;
+  padding: 40px 20px;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.purpose h2 {
+  font-size: 2.8rem;
+  color: #6a1b9a;
+  margin-bottom: 15px;
+}
+
+.purpose p {
+  font-size: 1.8rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 20px;
+}
+
+.purpose .btn {
+  background: #f4c430;
+  color: #333;
+  padding: 10px 30px;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.purpose .btn:hover {
+  transform: scale(1.1);
+  background: #e0b028;
+}
+
+/* Services Section */
+.services {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  background: #6a1b9a;
+  min-height: 100vh;
+  color: #fff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+.service-items {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.service-item {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 10px;
+  height: 200px;
+  width: 300px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.service-item:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.service-item img {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+.service-item p {
+  font-size: 1.2rem;
+}
+
+/* Why WithEdu Section */
+.features {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: #fff;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 2.8rem;
+  color: #6a1b9a;
+  margin-bottom: 30px;
+}
+
+.feature-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f4c430;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  width: 350px;
+  height: auto;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #6a1b9a 0%, transparent 50%);
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card h3 {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive - Adjust card width based on screen size */
+@media (max-width: 1024px) {
+  .features {
+    padding: 35px 15px;
+  }
+
+  .features h2 {
+    font-size: 2.5rem;
+  }
+
+  .feature-card {
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .features {
+    padding: 30px 10px;
+  }
+
+  .features h2 {
+    font-size: 2.2rem;
+  }
+
+  .feature-card {
+    width: 90%;
+    max-width: 260px;
+    padding: 15px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .feature-card p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .features {
+    padding: 25px 10px;
+  }
+
+  .features h2 {
+    font-size: 1.8rem;
+  }
+
+  .feature-card {
+    width: 90%;
+    max-width: 95%;
+    padding: 15px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .feature-card p {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .features {
+    padding: 20px 8px;
+  }
+
+  .features h2 {
+    font-size: 1.6rem;
+  }
+
+  .feature-card {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .feature-card h3 {
+    font-size: 1rem;
+  }
+
+  .feature-card p {
+    font-size: 0.8rem;
+  }
+}
+
+
+/* Plans Section */
+.plans {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: #f4c430;
+  text-align: center;
+}
+
+.plans h2 {
+  font-size: 2.8rem;
+  color: #6a1b9a;
+  margin-bottom: 20px;
+}
+
+.plan-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  height: 300px;
+  width: 320px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.plan-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.plan-card h3 {
+  color: #6a1b9a;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.plan-card p {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.plan-card .btn {
+  background: #6a1b9a;
+  color: #fff;
+  padding: 8px 15px;
+  text-decoration: none;
+  border-radius: 25px;
+  margin-top: 10px;
+  display: inline-block;
+  transition: background 0.3s ease;
+}
+
+.plan-card .btn:hover {
+  background: #5a1685;
+}
+
+/* Plan Details Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 800px;
+  width: 90%;
+  position: relative;
+  animation: slideInModal 0.5s ease-in-out;
+}
+
+@keyframes slideInModal {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-content h3 {
+  font-size: 1.8rem;
+  color: #6a1b9a;
+  margin-bottom: 15px;
+}
+
+.modal-content .plan-details {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.modal-content .plan-details div {
+  flex: 1;
+  min-width: 250px;
+}
+
+.modal-content .plan-details h4 {
+  color: #6a1b9a;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.modal-content .plan-details ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.modal-content .plan-details ul li {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.modal-content .plan-details ul li::before {
+  content: "✔";
+  color: #f4c430;
+  position: absolute;
+  left: 0;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.3rem;
+  color: #6a1b9a;
+  cursor: pointer;
+}
+
+/* Newsletter Section */
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  min-height: 100vh;
+  background: #6a1b9a;
+  color: #fff;
+  padding: 40px 20px;
+  text-align: left;
+}
+
+.newsletter h2 {
+  font-size: 2.8rem;
+  color: #f4c430;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.newsletter .contact-container {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.newsletter .contact-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.newsletter .contact-info p {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.newsletter form {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.newsletter .form-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.newsletter .form-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.newsletter form input,
+.newsletter form textarea {
+  padding: 10px;
+  border: 2px solid #f4c430;
+  border-radius: 5px;
+  width: 100%;
+  font-size: 0.9rem;
+  background: #6a1b9a;
+  color: #fff;
+}
+
+.newsletter form input::placeholder,
+.newsletter form textarea::placeholder {
+  color: #ccc;
+}
+
+.newsletter form textarea {
+  height: 80px;
+  resize: none;
+}
+
+.newsletter form button {
+  background: #f4c430;
+  color: #333;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.3s ease;
+  align-self: flex-end;
+}
+
+.newsletter form button:hover {
+  background: #e0b028;
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .header h1 {
+    font-size: 2.5rem;
+  }
+
+  .header p {
+    font-size: 1rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .plan-card {
+    width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #6a1b9a;
+    flex-direction: column;
+    padding: 20px;
+    gap: 10px;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .header {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .header p {
+    font-size: 0.9rem;
+  }
+
+  .purpose h2 {
+    font-size: 2.2rem;
+  }
+
+  .purpose p {
+    font-size: 1.4rem;
+  }
+
+  .services h2 {
+    font-size: 2.5rem;
+  }
+
+  .service-item {
+    width: 250px;
+  }
+
+  .features h2 {
+    font-size: 2.2rem;
+  }
+
+  .plans h2 {
+    font-size: 2.2rem;
+  }
+
+  .newsletter .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .newsletter .contact-info {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    height: 60px;
+  }
+
+  .nav-menu {
+    top: 60px;
+  }
+
+  .navbar .logo span {
+    font-size: 1.2rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header p {
+    font-size: 0.8rem;
+  }
+
+  .purpose h2 {
+    font-size: 1.8rem;
+  }
+
+  .purpose p {
+    font-size: 1.2rem;
+  }
+
+  .services h2 {
+    font-size: 2rem;
+  }
+
+  .service-item {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .features h2 {
+    font-size: 1.8rem;
+  }
+
+  .plans h2 {
+    font-size: 1.8rem;
+  }
+
+  .plan-card {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .newsletter h2 {
+    font-size: 1.8rem;
+  }
+
+  .newsletter .form-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .newsletter .contact-info p {
+    font-size: 1.4rem;
+  }
+}
+html {
+    scroll-behavior: smooth;
+  }
+  .but{
+    height: 30px;
+    width: 120px;
+    border: 1px solid #f4c430;
+    border-radius: 30px;
+    background:#6a1b9a;
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  .but:hover{
+    color: #f4c430;
+  }
+  
